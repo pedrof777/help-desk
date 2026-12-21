@@ -1,0 +1,29 @@
+package br.com.pferreira.helpdesk.ticket;
+
+import br.com.pferreira.helpdesk.ticket.dto.TicketRequest;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Clock;
+
+/**
+ * @author Pedro Ferreira
+ */
+
+@Service
+public class TicketService {
+
+  private final TicketRepository ticketRepository;
+  private final Clock clock;
+
+  public TicketService(TicketRepository ticketRepository, Clock clock){
+    this.ticketRepository = ticketRepository;
+    this.clock = clock;
+  }
+
+  @Transactional
+  public Ticket criar(TicketRequest request){
+    var ticket = new Ticket(request.titulo(), request.prioridade(), clock);
+    return ticketRepository.save(ticket);
+  }
+}
