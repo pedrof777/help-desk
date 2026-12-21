@@ -1,9 +1,5 @@
-package br.com.pferreira.helpdesk;
+package br.com.pferreira.helpdesk.ticket;
 
-import br.com.pferreira.helpdesk.ticket.Prioridade;
-import br.com.pferreira.helpdesk.ticket.Status;
-import br.com.pferreira.helpdesk.ticket.Ticket;
-import br.com.pferreira.helpdesk.ticket.TransicaoInvalidaException;
 import org.junit.jupiter.api.Test;
 
 import java.time.Clock;
