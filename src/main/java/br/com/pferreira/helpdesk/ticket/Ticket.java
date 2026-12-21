@@ -1,6 +1,7 @@
 package br.com.pferreira.helpdesk.ticket;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -11,6 +12,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "tickets")
+@Getter
 public class Ticket {
 
   @Id
