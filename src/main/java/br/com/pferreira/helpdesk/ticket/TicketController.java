@@ -1,0 +1,28 @@
+package br.com.pferreira.helpdesk.ticket;
+
+import br.com.pferreira.helpdesk.ticket.dto.TicketRequest;
+import br.com.pferreira.helpdesk.ticket.dto.TicketResponse;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * @author Pedro Ferreira
+ */
+
+@RestController
+@RequestMapping("/tickets")
+public class TicketController {
+
+  private final TicketService ticketService;
+
+  public TicketController(TicketService ticketService){
+    this.ticketService = ticketService;
+  }
+
+  @PostMapping
+  @ResponseStatus(HttpStatus.CREATED)
+  public TicketResponse criarTicket(@Valid @RequestBody TicketRequest request){
+    return TicketResponse.converteEntidadeParaResponse(ticketService.criar(request));
+  }
+}
