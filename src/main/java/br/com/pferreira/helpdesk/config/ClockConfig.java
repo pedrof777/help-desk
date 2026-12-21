@@ -1,4 +1,4 @@
-package br.com.pferreira.helpdesk.ticket.config;
+package br.com.pferreira.helpdesk.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
