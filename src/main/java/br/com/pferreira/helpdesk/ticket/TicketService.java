@@ -35,4 +35,12 @@ public class TicketService {
     }
     return ticketRepository.findByStatus(status);
   }
+
+  @Transactional
+  public Ticket mudarStatus(Long id, Status novoStatus){
+    var ticket = ticketRepository.findById(id)
+            .orElseThrow(() -> new TicketNaoEncotradoException(id));
+    ticket.mudarStatus(novoStatus);
+    return ticket;
+  }
 }
