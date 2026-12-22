@@ -1,5 +1,6 @@
 package br.com.pferreira.helpdesk.ticket;
 
+import br.com.pferreira.helpdesk.ticket.dto.MudarStatusRequest;
 import br.com.pferreira.helpdesk.ticket.dto.TicketRequest;
 import br.com.pferreira.helpdesk.ticket.dto.TicketResponse;
 import jakarta.validation.Valid;
@@ -34,5 +35,11 @@ public class TicketController {
     return ticketService.listar(status).stream()
             .map(TicketResponse::converteEntidadeParaResponse)
             .toList();
+  }
+
+  @PatchMapping("/{id}/status")
+  public TicketResponse mudarStatus(@PathVariable Long id,
+                                    @Valid @RequestBody MudarStatusRequest request){
+    return TicketResponse.converteEntidadeParaResponse(ticketService.mudarStatus(id, request.status()));
   }
 }

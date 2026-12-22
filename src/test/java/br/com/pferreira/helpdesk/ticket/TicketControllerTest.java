@@ -9,8 +9,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -78,5 +77,61 @@ class TicketControllerTest {
   void statusInvalidoRetorna400() throws Exception {
     mockMvc.perform(get("/tickets").param("status", "BANANA"))
             .andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void mudaStatusDeAbertoParaEmAtendimento() throws Exception {
+    long id = criarTicket();
+
+    mockMvc.perform(patch("/tickets/{id}/status", id)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("""
+                    {"status": "EM_ATENDIMENTO"}
+                    """))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("EM_ATENDIMENTO"));
+  }
+
+  @Test
+  void naoPodePularDeAbertoParaResolvido() throws Exception {
+    long id = criarTicket();
+
+    mockMvc.perform(patch("/tickets/{id}/status", id)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("""
+                    {"status": "RESOLVIDO"}
+                    """))
+            .andExpect(status().isConflict());
+  }
+
+  @Test
+  void ticketInexistenteRetorna404() throws Exception {
+    mockMvc.perform(patch("/ticket/{id}/status", 999999)
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("""
+                    {"status": "EM_ATENDIMENTO"}
+                    """))
+            .andExpect(status().isNotFound());
+  }
+
+  @Test
+  void filtroRetornaSomenteTicketDoStatusPedido() throws Exception {
+    criarTicket();
+
+    mockMvc.perform(get("/tickets").param("status", "RESOLVIDO"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[?(@.status != 'RESOLVIDO')]").isEmpty());
+  }
+
+
+  private long criarTicket()  throws Exception {
+    String json = mockMvc.perform(post("/tickets")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("""
+                    {"titulo": "Erro no login", "prioridade": "ALTA"}
+                    """))
+            .andExpect(status().isCreated())
+            .andReturn().getResponse().getContentAsString();
+    return com.jayway.jsonpath.JsonPath.parse(json).read("$.id", Long.class);
   }
 }
