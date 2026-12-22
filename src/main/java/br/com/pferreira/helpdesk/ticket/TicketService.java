@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
+import java.util.List;
 
 /**
  * @author Pedro Ferreira
@@ -25,5 +26,13 @@ public class TicketService {
   public Ticket criar(TicketRequest request){
     var ticket = new Ticket(request.titulo(), request.prioridade(), clock);
     return ticketRepository.save(ticket);
+  }
+
+  @Transactional(readOnly = true)
+  public List<Ticket> listar(Status status){
+    if (status == null){
+      return ticketRepository.findAll();
+    }
+    return ticketRepository.findByStatus(status);
   }
 }
