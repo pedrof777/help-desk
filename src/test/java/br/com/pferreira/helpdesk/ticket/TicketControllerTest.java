@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -45,8 +46,37 @@ class TicketControllerTest {
     mockMvc.perform(post("/tickets")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content("""
-                    {"titulo": "", "prioridade": "ALTA"}
+                    {"titulo": "", "prioridade": "ALTA"}  
                     """))
+            .andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void listaTicketFiltrandoPorStatus() throws Exception {
+    mockMvc.perform(post("/tickets")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("""
+                    {"titulo": "Ticket para listar", "prioridade": "MEDIA"}
+                    """))
+            .andExpect(status().isCreated());
+
+    mockMvc.perform(get("/tickets").param("status", "ABERTO"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$").isArray())
+            .andExpect(jsonPath("$[0].status").value("ABERTO"));
+  }
+
+  @Test
+  void filtroPorStatusSemResultadoRetornaListaVazia() throws Exception {
+    mockMvc.perform(get("/tickets").param("status", "RESOLVIDO"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$").isEmpty());
+
+  }
+
+  @Test
+  void statusInvalidoRetorna400() throws Exception {
+    mockMvc.perform(get("/tickets").param("status", "BANANA"))
             .andExpect(status().isBadRequest());
   }
 }
