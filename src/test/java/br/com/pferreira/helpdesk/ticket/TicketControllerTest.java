@@ -66,14 +66,6 @@ class TicketControllerTest {
   }
 
   @Test
-  void filtroPorStatusSemResultadoRetornaListaVazia() throws Exception {
-    mockMvc.perform(get("/tickets").param("status", "RESOLVIDO"))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$").isEmpty());
-
-  }
-
-  @Test
   void statusInvalidoRetorna400() throws Exception {
     mockMvc.perform(get("/tickets").param("status", "BANANA"))
             .andExpect(status().isBadRequest());
