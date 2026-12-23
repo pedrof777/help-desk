@@ -23,7 +23,13 @@ public class Usuario {
   private String email;
 
   @Column(name = "senha_hash")
-  private String senha;
+  private String senhaHash;
 
   private String papel;
+
+  public Usuario(String email, String senhaHash, String papel){
+    this.email = email;
+    this.senhaHash = senhaHash;
+    this.papel = papel;
+  }
 }
