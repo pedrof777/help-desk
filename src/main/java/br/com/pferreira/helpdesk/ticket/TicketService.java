@@ -1,6 +1,7 @@
 package br.com.pferreira.helpdesk.ticket;
 
 import br.com.pferreira.helpdesk.ticket.dto.TicketRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,9 +32,9 @@ public class TicketService {
   @Transactional(readOnly = true)
   public List<Ticket> listar(Status status){
     if (status == null){
-      return ticketRepository.findAll();
+      return ticketRepository.findAll(Sort.by("id"));
     }
-    return ticketRepository.findByStatus(status);
+    return ticketRepository.findByStatusOrderById(status);
   }
 
   @Transactional
