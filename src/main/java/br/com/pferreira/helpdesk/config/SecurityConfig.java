@@ -40,7 +40,7 @@ public class SecurityConfig {
 
 
     var config = new CorsConfiguration();
-    config.setAllowedOrigins(List.of("http://localhost:4200"));
+    config.setAllowedOrigins(List.of(origem));
     config.setAllowedMethods(List.of("GET", "POST", "PATCH"));
     config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
 
